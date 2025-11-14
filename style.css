@@ -1,0 +1,710 @@
+/* style.css - Modern POS Design */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    color: #111827;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Generic container card (used by admin.html and other simple pages) */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.pos-shell {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+}
+
+h1 {
+    color: #f9fafb;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
+}
+
+/* Headings inside generic container (e.g., Admin Panel) */
+.container h1 {
+    color: #4f46e5;  
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-tabs {
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    padding: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: #6b7280;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+
+.nav-tabs .nav-link:hover {
+    background: rgba(79, 70, 229, 0.1);
+    color: #4f46e5;
+}
+
+/* Sidebar tab buttons (Cashier) */
+#cashierTabs .nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-size: 1.3rem;
+}
+
+#cashierTabs .nav-link span {
+    flex: 1;
+}
+
+.tab-content {
+    margin-top: 0.75rem;
+}
+
+.tab-pane {
+    background: transparent;
+    padding: 0;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Cashier tab content - allow natural height, page handles vertical scroll */
+#cashierTabContent {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+}
+
+h3 {
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.table {
+    background: transparent;
+}
+
+.table thead th {
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    border: none;
+}
+
+.table tbody tr {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background: #f9fafb;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+}
+
+.sales-journal-row {
+    cursor: pointer;
+}
+
+.btn {
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: none;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: none;
+}
+
+/* App-wide notification / alert banners */
+
+.app-alert {
+    position: relative;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    border-left: 4px solid #4b5563;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.app-alert-message {
+    color: #111827;
+}
+
+.app-alert-close {
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.app-alert-success {
+    border-left-color: #10b981;
+}
+
+.app-alert-warning {
+    border-left-color: #f59e0b;
+}
+
+.app-alert-danger {
+    border-left-color: #ef4444;
+}
+
+.app-alert-info {
+    border-left-color: #3b82f6;
+}
+
+.app-alert-fadeout {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+select {
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* POS layout cards */
+
+.pos-sidebar-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    height: 900px;
+    max-height: 900px;
+}
+
+.pos-main-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    box-shadow: 0 22px 45px rgba(15, 23, 42, 0.25);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    height: 900px;
+    max-height: 900px;
+}
+
+.pos-main-card .card-body {
+    position: relative;
+    padding-top: 3.5rem;
+}
+
+.inventory-shell {
+    background: linear-gradient(135deg, rgba(249, 250, 251, 0.96), rgba(229, 231, 235, 0.96));
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.18);
+    height: 750px;
+    max-height: 750px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: none; /* hide by default in Firefox */
+    scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+}
+
+#cashier-alert-container {
+    position: absolute;
+    top: 0.75rem;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#cashier-alert-container .app-alert {
+    pointer-events: auto;
+}
+
+.inventory-scroll {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+}
+
+.inventory-scroll::-webkit-scrollbar {
+    width: 0; /* hide by default in WebKit */
+}
+
+.inventory-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.inventory-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.6);
+    border-radius: 999px;
+}
+
+/* Transparent scrollbars for all table-responsive areas (admin & cashier) */
+
+.table-responsive {
+    scrollbar-width: none; /* hide by default in Firefox */
+    scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+    overflow-x: hidden;
+    overflow-y: visible;
+    height: auto;
+    max-height: none;
+}
+
+.table-responsive::-webkit-scrollbar {
+    width: 0; /* hide by default in WebKit */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.6);
+    border-radius: 999px;
+}
+
+/* Show scrollbars only when hovered */
+
+.inventory-shell:hover,
+.inventory-scroll:hover {
+    scrollbar-width: thin;
+}
+
+.inventory-shell::-webkit-scrollbar,
+.inventory-scroll:hover::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-responsive:hover {
+    scrollbar-width: thin;
+}
+
+.table-responsive:hover::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sales-history-scroll {
+    max-height: 750px;
+    overflow-y: auto;
+}
+
+.inventory-table {
+    border-collapse: separate;
+    border-spacing: 0 0.9rem;
+}
+
+.inventory-table tbody {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.inventory-header th {
+    background: transparent;
+}
+
+.inventory-table tbody tr {
+    background: transparent;
+    border-radius: 14px;
+    box-shadow: none;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.inventory-table tbody tr:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.inventory-table tbody tr td {
+    border-top: none;
+}
+
+.inventory-table tbody tr:first-child td {
+    border-radius: 14px 14px 14px 14px;
+}
+
+.inventory-table tbody tr td:first-child {
+    border-radius: 14px 0 0 14px;
+}
+
+.inventory-table tbody tr td:last-child {
+    border-radius: 0 14px 14px 0;
+}
+
+/* Inventory item card layout */
+
+.inventory-table td {
+    padding: 0;
+    border: none;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.inventory-card {
+    width: 220px;
+    height: 300px;
+    padding: 0.75rem;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inventory-card:hover {
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    transform: translateY(-2px);
+}
+
+.inventory-card-low .inventory-card-stock {
+    color: #f97316; /* amber-500 */
+}
+
+.inventory-card-out {
+    opacity: 0.9;
+}
+
+.inventory-card-out .inventory-card-stock {
+    color: #dc2626; /* red-600 */
+}
+
+.inventory-card-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.inventory-card-name {
+    font-weight: 600;
+    color: #111827;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.inventory-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    color: #4b5563;
+}
+
+.inventory-card-price {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.inventory-card-stock {
+    color: #4b5563;
+}
+
+.inventory-card-category {
+    color: #6b7280;
+}
+
+.inventory-table img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25);
+}
+
+.inventory-card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Expense form card */
+
+.expense-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.16);
+}
+
+/* Admin dashboard stat cards */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.dashboard-card-top-selling {
+    max-height: 400px;
+    overflow: hidden;
+}
+
+.dashboard-card-top-selling .table-responsive {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.dashboard-card-chart {
+    height: 550px;
+    max-height: 550px;
+}
+
+.dashboard-card-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-card-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.dashboard-card-sub {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-top: 0.2rem;
+}
+
+.dashboard-card-primary {
+    border-left: 4px solid #4f46e5;
+}
+
+.dashboard-card-success {
+    border-left: 4px solid #10b981;
+}
+
+.dashboard-card-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.dashboard-card-danger {
+    border-left: 4px solid #ef4444;
+}
+
+/* Responsive tweaks for tablets and phones */
+
+@media (max-width: 991.98px) {
+    /* Let major cards grow naturally on smaller screens */
+    .pos-sidebar-card,
+    .pos-main-card,
+    .inventory-shell {
+        height: auto;
+        max-height: none;
+    }
+
+    /* Cashier tab content should not be forced to 750px on mobile */
+    #cashierTabContent {
+        height: auto;
+        max-height: none;
+    }
+
+    /* Admin dashboard chart card: relax fixed height on small screens */
+    .dashboard-card-chart {
+        height: auto;
+        max-height: none;
+    }
+
+    .dashboard-card-chart #revenue-expense-chart {
+        height: 260px !important;
+        max-height: 260px !important;
+    }
+
+    .dashboard-card-top-selling {
+        max-height: none;
+    }
+
+    .dashboard-card-top-selling .table-responsive {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    /* Inventory list: let page handle vertical scrolling */
+    .inventory-scroll {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    /* Data tables: rely on page scroll only on small screens */
+    .table-responsive {
+        height: auto !important;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    /* Make cashier sidebar tabs more compact on small screens */
+    #cashierTabs .nav-link {
+        font-size: 1rem;
+        padding: 0.45rem 0.8rem;
+    }
+
+    /* Make admin tabs more compact on small screens */
+    #adminTabs {
+        margin-top: 0.25rem;
+    }
+
+    #adminTabs .nav-link {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.75rem;
+    }
+
+    /* Burger toggle: hide admin tabs when collapsed on small screens */
+    #adminTabs.admin-tabs-collapsed {
+        display: none;
+    }
+
+    /* Make inventory cards more compact on small screens */
+    .inventory-card {
+        width: 180px;
+        height: 260px;
+        padding: 0.6rem;
+    }
+
+    .inventory-table img {
+        height: 120px;
+    }
+
+    .inventory-card-name {
+        font-size: 0.9rem;
+    }
+
+    .inventory-card-meta {
+        font-size: 0.75rem;
+    }
+}
+
+/* Tablet layout: shrink slightly but keep desktop-like appearance */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Keep cashier layout feeling like desktop (sidebar + main) with fixed-ish heights */
+    .pos-sidebar-card,
+    .pos-main-card {
+        height: 820px;
+        max-height: 820px;
+    }
+
+    .inventory-shell {
+        height: 700px;
+        max-height: 700px;
+    }
+
+    /* Inventory cards: in-between size (smaller than desktop, bigger than phone) */
+    .inventory-card {
+        width: 200px;
+        height: 280px;
+    }
+
+    .inventory-table img {
+        height: 130px;
+    }
+
+    /* Slightly reduce typography so content fits nicely on tablet */
+    #cashierTabs .nav-link {
+        font-size: 1.1rem;
+    }
+
+    #adminTabs .nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+/* Admin tab sections - uniform table area height with vertical scroll (desktop and large screens) */
+
+@media (min-width: 992px) {
+    #inventory .table-responsive,
+    #sales-journal .table-responsive,
+    #expense-journal .table-responsive,
+    #general-journal .table-responsive,
+    #audit-logs .table-responsive,
+    #backup-sales .table-responsive {
+        height: 550px;
+        max-height: 550px;
+        overflow-y: auto;
+    }
+}
